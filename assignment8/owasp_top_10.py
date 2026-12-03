@@ -1,4 +1,5 @@
 import time
+import csv
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service as ChromeService
 from webdriver_manager.chrome import ChromeDriverManager
@@ -40,3 +41,10 @@ driver.quit()
 
 # print(len(links))
 for link in links: print(link)
+
+fieldnames = ["Title", "Link"]
+
+with open("assignment8/owasp_top_10.csv", mode="w", newline="", encoding="utf-8") as file:
+    writer = csv.DictWriter(file, fieldnames=fieldnames)
+    writer.writeheader()      # Writes the "Title,Link" header row
+    writer.writerows(links)   # Writes all dictionary values as rows
