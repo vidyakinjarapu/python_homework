@@ -1,3 +1,4 @@
+# Task 3
 import pandas as pd
 import json
 # import csv
@@ -50,7 +51,7 @@ except NoSuchElementException: # find_element() raises this exception if nothing
 products_df = pd.DataFrame(results)
 print(products_df)
 
-
+# Task 4
 # Writing to CSV
 products_df.to_csv('assignment8/get_books.csv', index=False)
 
