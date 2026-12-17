@@ -75,3 +75,4 @@ for table in tables:
     csv_file = "./csv/" + table + ".csv"
     data = pd.read_csv(csv_file, sep=',')
     data.to_sql(t_name, engine, if_exists='append', index=False)
+
