@@ -1,0 +1,52 @@
+# Task 1
+- For https://books.toscrape.com/robots.txt ==> 404 Not Found
+# For http://www.robotstxt.org/wc/norobots.html for documentation on how to use the robots.txt file
+User-agent: *
+
+  Disallow: /
+
+User-agent: Yandex
+Disallow: /
+
+User-agent: YandexBot
+Disallow: /
+
+
+
+# Task 2
+Q1: Which sections of the website are restricted for crawling?
+Disallow: 
+- advertising-related bots
+- Some bots are known to be trouble, particularly those designed to copy entire sites.
+- Misbehaving, requests much too fast etc.
+
+
+# Crawlers that are kind enough to obey, but which we'd rather not have
+# unless they're feeding search engines.
+User-agent: UbiCrawler
+Disallow: /
+
+User-agent: DOC
+Disallow: /
+
+User-agent: Zao
+Disallow: /
+
+Allow:
+# Wikipedia work bots:
+User-agent: IsraBot
+Disallow:
+
+User-agent: Orthogaffe
+Disallow:
+
+
+Q2: Are there specific rules for certain user agents?
+- Websites use robots.txt to tell automated bots which parts of the site we can crawl 
+and which we should avoid, such as login pages, shopping carts, 
+or areas that would put heavy load on their servers. 
+- The file is not technically enforced, so following it is a matter of respect: 
+an ethical scraper checks robots.txt before scraping, stays out of disallowed paths, 
+and honors any crawl-delay rules. Together with pausing between requests 
+and following the site's terms of service, this keeps scraping from harming the site or its owners.
+- Which is also helps the sites to save their servers from overload.
