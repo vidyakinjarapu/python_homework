@@ -3,7 +3,24 @@ import sqlite3
 with sqlite3.connect("../db/lesson.db") as conn:
     conn.execute("PRAGMA foreign_keys = 1")
     cursor = conn.cursor()
-# Task 2: Task 2: Understanding Subqueries
+# ---------------- TASK 1 ------------------------
+    # Task 1: total price of the first 5 orders
+    print("Task 1: Total price of the first 5 orders")
+    cursor.execute("""
+        SELECT o.order_id,
+               SUM(p.price * li.quantity) AS total_price
+        FROM orders AS o
+        JOIN line_items AS li ON o.order_id = li.order_id
+        JOIN products AS p ON li.product_id = p.product_id
+        GROUP BY o.order_id
+        ORDER BY o.order_id
+        LIMIT 5
+    """)
+    for order_id, total_price in cursor.fetchall():
+        print(f"Order {order_id}: ${total_price:.2f}")
+
+
+# ---------- Task 2: Understanding Subqueries---------------
     print("\n Average order price per customer: ")
     cursor.execute("""
         SELECT c.customer_name,
@@ -26,7 +43,7 @@ with sqlite3.connect("../db/lesson.db") as conn:
 
 # ------------ TASK 3 --------------------
     print("\nTask 3: New order for Perez and Sons")
-
+    order_id = None
     # Lookups
     cursor.execute(
         "SELECT customer_id FROM customers WHERE customer_name = ?",
@@ -96,5 +113,5 @@ with sqlite3.connect("../db/lesson.db") as conn:
     )
     for row in cursor.fetchall():
         print(row)
-        
+
 conn.close()
